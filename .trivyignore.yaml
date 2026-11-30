@@ -1,3 +1,9 @@
 # Accepted Trivy findings, each with the reason it's accepted. Any other
 # finding fails pre-commit and CI.
+#
+# Don't add `paths` to an entry. The pre-commit hook scans each directory on
+# its own, so from examples/complete the module's files are reached through
+# the module call, and a path such as "main.tf" wouldn't match there.
+# Findings from modules an example calls show up here too; accept them with
+# a statement that names the module.
 misconfigurations: []
